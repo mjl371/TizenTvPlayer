@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>IPTV AVPlay Player</title>
+    <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="channel-info">
+        <img id="channel-logo" src="" alt="频道台标" style="display: none;">
+        <div class="channel-details">
+            <div>
+                <span id="channel-number">1/1</span>
+                <span id="channel-name">加载中...</span>
+            </div>
+            <div id="status-msg">正在初始化...</div>
+        </div>
+    </div>
+    
+    <div id="program-info" class="hidden">
+        <div class="program-list">
+            <div class="program-item prev" id="program-prev">
+                <div class="program-time">--:-- - --:--</div>
+                <div class="program-name">上一个节目</div>
+            </div>
+            <div class="program-item current" id="program-current">
+                <div class="program-time">00:00 - 00:00</div>
+                <div class="program-name">加载中...</div>
+            </div>
+            <div class="program-item next" id="program-next">
+                <div class="program-time">--:-- - --:--</div>
+                <div class="program-name">下一个节目</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="ui-layer" style="display: none;">
+        <h1>AVPlay IPTV Player</h1>
+        <div id="msg" class="status"></div>
+    </div>
+    
+    <div id="avplay-object" style="position: absolute; width: 1920px; height: 1080px; top: 0; left: 0;"></div>
+    <video id="shaka-video" style="position: absolute; width: 1920px; height: 1080px; top: 0; left: 0; display: none;"></video>
+
+    <!-- 配置页面 -->
+    <div id="config-page">
+        <h2>配置设置</h2>
+        
+        <div class="config-item">
+            <label for="default-player">默认播放方式</label>
+            <select id="default-player" tabindex="1">
+                <option value="avplay">AVPlay</option>
+                <option value="mpegts">MPEGTS Player</option>
+            </select>
+        </div>
+        
+        <div class="config-item">
+            <label for="m3u-url">M3U加载地址</label>
+            <input type="text" id="m3u-url" placeholder="输入M3U文件的URL地址" tabindex="2">
+        </div>
+        
+        <div class="config-item">
+            <label for="epg-source">EPG加载选项</label>
+            <select id="epg-source" tabindex="3">
+                <option value="m3u">从M3U中获取</option>
+                <option value="config">从配置的EPG地址加载</option>
+            </select>
+        </div>
+        
+        <div class="config-item">
+            <label for="epg-url">EPG加载地址</label>
+            <input type="text" id="epg-url" placeholder="输入EPG文件的URL地址" tabindex="4">
+        </div>
+        
+        <div class="config-buttons">
+            <button class="config-button" id="save-config" tabindex="5">保存配置</button>
+            <button class="config-button" id="cancel-config" tabindex="6">取消</button>
+        </div>
+        
+        <div class="config-nav">
+            按中键进入/退出配置页 | 按上下键选择 | 按确定键确认
+        </div>
+    </div>
+    
+    <!-- 播放列表页面 -->
+    <div id="playlist-page">
+        <h2 id="playlist-title">频道分组</h2>
+        <div id="playlist-content"></div>
+        <div class="playlist-nav">
+            按确认键进入/退出播放列表 | 按上下键选择 | 按确定键确认 | 按返回键返回上一级
+        </div>
+    </div>
+
+    <!-- <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.1/dist/mpegts.min.js"></script>
+    <script src="js/lib/pako.min.js"></script>
+    <script src="js/epg.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/playlist.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
