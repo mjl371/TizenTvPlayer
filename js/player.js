@@ -7,18 +7,24 @@ var videojsPlayer = null;
 // AVPlay播放器
 function preparePlayer(url) {
     try {
-        // 确保隐藏video元素，显示avplay-object
-        var videoElement = document.getElementById("html-player");
-        var avplayElement = document.getElementById("avplay-object");
-        videoElement.style.display = "none";
-        avplayElement.style.display = "block";
-
         // 先关闭之前的AVPlay实例
         try {
             webapis.avplay.close();
         } catch (e) {
             // 忽略错误
         }
+
+        // 确保隐藏video元素，显示avplay-object
+        var videoElement = document.getElementById("html-player");
+        var avplayElement = document.getElementById("avplay-object");
+
+        // 如果video元素存在，隐藏它
+        if (videoElement) {
+            videoElement.style.display = "none";
+        }
+
+        // 显示avplay-object
+        avplayElement.style.display = "block";
 
         webapis.avplay.open(url);
         webapis.avplay.setDisplayRect(0, 0, 1920, 1080);
@@ -57,17 +63,34 @@ function preparePlayer(url) {
 // MPEGTS播放器
 async function prepareMpegtsPlayer(url) {
     try {
-        // 显示video元素，隐藏avplay-object
-        var videoElement = document.getElementById("html-player");
-        var avplayElement = document.getElementById("avplay-object");
-        videoElement.style.display = "block";
-        avplayElement.style.display = "none";
-
         // 先销毁之前的MPEGTS播放器实例
         if (mpegtsPlayer) {
             mpegtsPlayer.destroy();
             mpegtsPlayer = null;
         }
+
+        // 检查video元素是否存在，如果不存在则重新创建
+        var videoElement = document.getElementById("html-player");
+        var avplayElement = document.getElementById("avplay-object");
+
+        if (!videoElement) {
+            // 重新创建video元素
+            videoElement = document.createElement("video");
+            videoElement.id = "html-player";
+            videoElement.style.position = "absolute";
+            videoElement.style.width = "1920px";
+            videoElement.style.height = "1080px";
+            videoElement.style.top = "0";
+            videoElement.style.left = "0";
+            document.body.appendChild(videoElement);
+        }
+
+        // 重置video元素的className（移除Video.js添加的类名）
+        videoElement.className = "";
+
+        // 显示video元素，隐藏avplay-object
+        videoElement.style.display = "block";
+        avplayElement.style.display = "none";
 
         showMsg("正在使用MPEGTS播放器播放...");
 
@@ -146,9 +169,13 @@ function stopMpegtsPlayer() {
             mpegtsPlayer = null;
         }
 
-        // 隐藏video元素，显示avplay-object
-        videoElement.style.display = "none";
-        avplayElement.style.display = "block";
+        // 隐藏video元素（如果存在），显示avplay-object
+        if (videoElement) {
+            videoElement.style.display = "none";
+        }
+        if (avplayElement) {
+            avplayElement.style.display = "block";
+        }
 
     } catch (e) {
         console.log("停止MPEGTS播放器播放失败: " + e.message);
@@ -198,7 +225,7 @@ async function prepareVideojsPlayer(url) {
                     // 2. 限制最大缓冲区，防止过度加载导致的内存占用
                     maxMaxBufferLength: 10,
                     // 3. 目标延迟：尝试保持在距离直播边缘较近的位置
-                    targetLivePlayerDelay: 4,
+                    targetLivePlayerDelay: 0,
                     // 4. 允许在首个切片加载完后立即开始播放
                     fastStart: true,
                     // 5. 开启实验性的更精细缓冲区管理
