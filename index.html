@@ -6,6 +6,8 @@
     <title>IPTV AVPlay Player</title>
     <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
     <link rel="stylesheet" href="css/style.css">
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.11.0/video-js.css" rel="stylesheet" />
 </head>
 <body>
     <div id="channel-info">
@@ -42,7 +44,7 @@
     </div>
     
     <div id="avplay-object" style="position: absolute; width: 1920px; height: 1080px; top: 0; left: 0;"></div>
-    <video id="shaka-video" style="position: absolute; width: 1920px; height: 1080px; top: 0; left: 0; display: none;"></video>
+    <video id="html-player" style="position: absolute; width: 1920px; height: 1080px; top: 0; left: 0; display: none;"></video>
 
     <!-- 配置页面 -->
     <div id="config-page">
@@ -53,6 +55,7 @@
             <select id="default-player" tabindex="1">
                 <option value="avplay">AVPlay</option>
                 <option value="mpegts">MPEGTS Player</option>
+                <option value="videojs">Video.js</option>
             </select>
         </div>
         
@@ -93,8 +96,10 @@
         </div>
     </div>
 
-    <!-- <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script> -->
-    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.1/dist/mpegts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.1/dist/mpegts.min.js"></script> -->
+    <!-- Video.js -->
+    <script src="https://vjs.zencdn.net/8.11.0/video.min.js"></script>
     <script src="js/lib/pako.min.js"></script>
     <script src="js/epg.js"></script>
     <script src="js/config.js"></script>

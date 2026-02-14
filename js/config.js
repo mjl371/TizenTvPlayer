@@ -1,5 +1,5 @@
 var config = {
-    defaultPlayer: 'mpegts',
+    defaultPlayer: 'videojs',
     m3uUrl: '',
     epgSource: 'm3u',
     epgUrl: ''

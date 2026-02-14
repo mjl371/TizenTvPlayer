@@ -16,12 +16,14 @@
    <access origin="*" subdomains="true" />
    <tizen:content-security-policy>
       default-src *;
-      script-src * 'unsafe-inline' 'unsafe-eval';
+      script-src * 'unsafe-inline' 'unsafe-eval' blob:;
       style-src * 'unsafe-inline';
       media-src * blob: data: gap:;
       img-src * data: blob:;
+      font-src * data: blob:;
       frame-src *;
       connect-src *;
+      worker-src * blob:;
 </tizen:content-security-policy>
    <tizen:privilege name="http://tizen.org/privilege/internet" />
    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
